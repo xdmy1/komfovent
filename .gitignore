@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# review screenshots of the dropped black direction (571 MB), kept only locally
+/design/lux/

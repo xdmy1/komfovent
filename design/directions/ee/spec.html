@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@300;400;500&family=Sofia+Sans+Condensed:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Geologica:wght@300;400&family=Golos+Text:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Martian+Mono:wght@400&display=swap" rel=stylesheet>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#ECEAE4;color:#1A1A18}
+.hero{position:relative;width:1440px;height:900px;overflow:hidden;border-bottom:1px solid #1A1A18}
+.hero img.bgi{position:absolute;right:-40px;top:70px;width:1180px}
+.frame{position:absolute;inset:24px;border:1px solid #1A1A18;pointer-events:none}
+.hd{position:absolute;left:56px;right:56px;top:44px;display:flex;justify-content:space-between;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+h1{position:absolute;left:56px;top:300px;font:300 92px/0.96 var(--disp);letter-spacing:var(--trk);max-width:620px}
+p.lead{position:absolute;left:56px;top:610px;width:400px;font:400 17px/1.5 var(--body);color:#4A4944}
+.cta{position:absolute;left:56px;top:730px;display:flex;height:52px;background:#1A1A18;color:#ECEAE4;font:500 12px/52px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cta span{padding:0 22px}.cta i{width:52px;background:#E8501C;color:#1A1A18;text-align:center;font-style:normal;font-size:16px}
+.lab{position:absolute;background:#1A1A18;color:#ECEAE4;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px}
+.tb{position:absolute;right:24px;bottom:24px;width:430px;border:1px solid #1A1A18;background:#ECEAE4;display:grid;grid-template-columns:1.4fr 1fr 0.7fr;font:400 10px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tb div{padding:8px 10px;border-right:1px solid #1A1A18;border-top:1px solid #1A1A18}.tb div:nth-child(-n+3){border-top:0}.tb div:nth-child(3n){border-right:0}
+.tb small{display:block;color:#8A887F;font-size:8.5px;margin-bottom:3px}
+.sec{width:1440px;padding:90px 56px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.plate{grid-column:span 5;background:#fff;border:1px solid #D2CFC6;aspect-ratio:1;display:grid;place-items:center}
+.plate img{width:72%}
+.cap{font:400 10.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#6B6962;margin-top:10px;display:flex;justify-content:space-between}
+h2{font:300 64px/1 var(--disp);letter-spacing:var(--trk)}
+table{width:100%;border-collapse:collapse;margin-top:28px;border-top:1px solid #1A1A18}
+td{padding:11px 0;border-bottom:1px solid #D2CFC6;font:400 15px/1.3 var(--body)}
+td:last-child{text-align:right;font:400 14px/1.3 var(--mono)}
+.ser{font:italic 300 22px/1.4 'Source Serif 4';color:#4A4944;margin-top:18px;max-width:520px}
+</style>
+<script>
+const sets=[["Sofia Sans","Sofia Sans","IBM Plex Mono","-0.02em"],["IBM Plex Sans","IBM Plex Sans","IBM Plex Mono","-0.035em"],["Geologica","Golos Text","Martian Mono","-0.04em"]];
+for(const [d,b,m,t] of sets) for(const ru of [0,1]){ if(ru&&d!=="Sofia Sans"&&d!=="IBM Plex Sans")continue;
+document.write(`<div style="--disp:'${d}';--body:'${b}';--mono:'${m}';--trk:${t}">
+<div class=hero><img class=bgi src=hero-paper.png><div class=frame></div>
+<div class=hd><span>Komfovent — Moldova</span><span>Domekt &nbsp; Verso Standard &nbsp; ${ru?'Услуги &nbsp; Решения &nbsp; Контакты':'Servicii &nbsp; Soluții &nbsp; Contact'}</span><span>RO / RU</span></div>
+<h1>${ru?'Чистый воздух, спроектированный до последней детали.':'Aer curat, proiectat până la ultimul detaliu.'}</h1>
+<p class=lead>${ru?'Проектируем, изготавливаем, монтируем и импортируем системы вентиляции Komfovent для домов, квартир и производственных помещений.':'Proiectăm, confecționăm, montăm și importăm sisteme de ventilație Komfovent pentru case, apartamente, spații comerciale și de producere.'}</p>
+<div class=cta><span>${ru?'Получить предложение':'Cere o ofertă'}</span><i>→</i></div>
+<div class=lab style="left:1010px;top:690px">01 — ${ru?'Установка Domekt':'Unitate Domekt cu recuperare'}</div>
+<div class=lab style="left:640px;top:330px">03 — ${ru?'Свежий воздух в каждой комнате':'Aer proaspăt în fiecare cameră'}</div>
+<div class=tb><div><small>Titlu</small>Schemă ventilație, casă P+1</div><div><small>Sistem</small>Domekt R</div><div><small>Planșa</small>01 / 05</div><div><small>Distribuitor</small>Komfovent Moldova</div><div><small>Agent</small>Aer — tur / retur</div><div><small>Lang</small>${ru?'RU':'RO'}</div></div>
+</div>
+<div class=sec><div class=plate style="grid-column:1/6"><img src=p1.jpg></div>
+<div style="grid-column:7/13"><div class=cap><span>Domekt / R</span><span>${d} + ${m}</span></div><h2 style="margin-top:20px">Domekt R 400 V C8</h2>
+<p class=ser>${ru?'Роторный теплообменник, вертикальное подключение, встроенная автоматика.':'Schimbător rotativ, racordare verticală, automatizare integrată — șțăâî ȘȚĂÂÎ.'}</p>
+<table><tr><td>${ru?'Максимальный расход воздуха':'Debit maxim de aer'}</td><td>428 m³/h</td></tr><tr><td>${ru?'Габариты (Ш×В×Д)':'Dimensiuni (L×Î×A)'}</td><td>598 × 645 × 900 mm</td></tr><tr><td>${ru?'Звуковое давление на 3 м':'Presiune acustică la 3 m'}</td><td>31 dB(A)</td></tr><tr><td>${ru?'Приточный фильтр':'Filtru introducere'}</td><td>ePM1 60 (F7)</td></tr></table></div></div></div>`)}
+</script>
