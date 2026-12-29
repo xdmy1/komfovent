@@ -27,41 +27,19 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
   ).filter(([, v]) => v);
 
   return (
-    <main className="glow-tr min-h-svh pt-[var(--header-h)]">
-      <div className="mx-auto w-full max-w-[calc(720px+2*var(--gutter))] px-[var(--gutter)] pt-[clamp(48px,7vw,112px)] pb-[clamp(96px,11vw,176px)]">
-        <header className="flex flex-col items-center text-center">
-          <h1 className="display display-xl ct-in">
-            {c.a} <em className="metal">{c.b}</em>
-          </h1>
-          <p className="lead ct-in mt-7 max-w-[30em]" style={{ ["--d" as string]: "120ms" }}>
-            {c.text}
-          </p>
-          <span className="flourish ct-in mt-[clamp(44px,5vw,72px)] max-w-[420px]" style={{ ["--d" as string]: "200ms" }} />
-        </header>
-
-        <div className="ct-in mt-[clamp(44px,5vw,72px)]" style={{ ["--d" as string]: "280ms" }}>
-          <ContactForm lang={lang} />
-        </div>
-
+    <main className="wrap contact">
+      <div>
+        <h1>{c.a} {c.b}</h1>
+        <p className="lead">{c.text}</p>
         {rows.length > 0 && (
-          <dl className="mt-[clamp(72px,8vw,120px)] border-t border-line" data-reveal>
+          <dl>
             {rows.map(([k, v, href], i) => (
-              <div key={i} className="grid grid-cols-[120px_1fr] items-baseline gap-4 border-b border-line py-5">
-                <dt className="label">{k}</dt>
-                <dd className="text-right text-[18px] text-ivory">
-                  {href ? (
-                    <a href={href} className="link-quiet">
-                      {v}
-                    </a>
-                  ) : (
-                    v
-                  )}
-                </dd>
-              </div>
+              <div key={i}><dt>{k}</dt><dd>{href ? <a href={href}>{v}</a> : v}</dd></div>
             ))}
           </dl>
         )}
       </div>
+      <ContactForm lang={lang} />
     </main>
   );
 }

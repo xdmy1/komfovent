@@ -1,16 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  async redirects() {
+    return [
+      { source: "/:lang(ro|ru)/verso-standard", destination: "/:lang/domekt", permanent: true },
+      { source: "/:lang(ro|ru)/verso-standard/:slug*", destination: "/:lang/domekt", permanent: true },
+    ];
   },
 };
 

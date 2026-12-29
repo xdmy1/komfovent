@@ -1,56 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 import type { Locale } from "@/lib/i18n";
 
 const nav = {
-  ro: [
-    ["Domekt", "/domekt"],
-    ["Verso Standard", "/verso-standard"],
-    ["Servicii", "/#servicii"],
-    ["Soluții", "/#solutii"],
-    ["Contact", "/contact"],
-  ],
-  ru: [
-    ["Domekt", "/domekt"],
-    ["Verso Standard", "/verso-standard"],
-    ["Услуги", "/#servicii"],
-    ["Решения", "/#solutii"],
-    ["Контакты", "/contact"],
-  ],
+  ro: [["Unități Domekt", "/domekt"], ["Calculator", "/calculator"], ["Cum lucrăm", "/#servicii"], ["Documente", "/documente"], ["Contact", "/contact"]],
+  ru: [["Установки Domekt", "/domekt"], ["Калькулятор", "/calculator"], ["Как мы работаем", "/#servicii"], ["Документы", "/documente"], ["Контакты", "/contact"]],
 } as const;
 
 const copy = {
-  ro: { place: "Moldova", role: "distribuitor oficial", menu: "Meniu", close: "Închide", cta: "Consultație" },
-  ru: { place: "Молдова", role: "официальный дистрибьютор", menu: "Меню", close: "Закрыть", cta: "Консультация" },
+  ro: { role: "Distribuitor oficial în Moldova", menu: "Meniu", close: "Închide", cta: "Cere o consultație" },
+  ru: { role: "Официальный дистрибьютор в Молдове", menu: "Меню", close: "Закрыть", cta: "Получить консультацию" },
 } as const;
-
-const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, "")}`;
 
 export default function Header({ lang, phone }: { lang: Locale; phone?: string | null }) {
   const pathname = usePathname() ?? `/${lang}`;
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const c = copy[lang];
   const other: Locale = lang === "ro" ? "ru" : "ro";
-  const otherHref = pathname.replace(/^\/(ro|ru)/, `/${other}`);
-  const isCurrent = (href: string) => !href.includes("#") && pathname.startsWith(`/${lang}${href}`);
-
-  useEffect(() => {
-    const on = () => setSolid(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+  const shut = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onResize = () => window.innerWidth >= 1280 && setOpen(false);
+    const onResize = () => window.innerWidth >= 1240 && setOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -60,84 +37,34 @@ export default function Header({ lang, phone }: { lang: Locale; phone?: string |
     };
   }, [open]);
 
-  const langSwitch = (
-    <div className="lang">
-      <span aria-current="true">{lang}</span>
-      <Link href={otherHref} hrefLang={other} aria-label={other === "ru" ? "Русский" : "Română"} onClick={() => setOpen(false)}>
-        {other}
-      </Link>
-    </div>
-  );
+  const links = nav[lang].map(([label, href]) => (
+    <Link key={href} href={`/${lang}${href}`} onClick={shut} aria-current={!href.includes("#") && pathname.startsWith(`/${lang}${href}`) ? "page" : undefined}>
+      {label}
+    </Link>
+  ));
 
   return (
-    <header className={`hdr${solid ? " is-solid" : ""}${open ? " is-open" : ""}`}>
-      <div className="hdr-bar">
-        <div className="wrap hdr-row">
-          <Link href={`/${lang}`} className="lockup" onClick={() => setOpen(false)} aria-label={`Komfovent ${c.place}, ${c.role}`}>
-            <Logo className="lockup-logo" />
-            <span className="lockup-rule" aria-hidden />
-            <span className="label">
-              {c.place}
-              <span className="max-sm:hidden"> · {c.role}</span>
-            </span>
+    <header className={`hdr${open ? " is-open" : ""}`}>
+      <div className="wrap hdr-row">
+        <Link href={`/${lang}`} className="hdr-brand" onClick={shut} aria-label={`Komfovent. ${c.role}`}>
+          <Logo />
+          <span>{c.role}</span>
+        </Link>
+        <nav className="hdr-nav">{links}</nav>
+        <div className="hdr-end">
+          {phone && <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hdr-tel">{phone}</a>}
+          <Link href={pathname.replace(/^\/(ro|ru)/, `/${other}`)} hrefLang={other} className="hdr-lang" onClick={shut} aria-label={other === "ru" ? "Русский" : "Română"}>
+            {other.toUpperCase()}
           </Link>
-
-          <nav className="hidden items-center gap-[clamp(28px,2.6vw,44px)] xl:flex">
-            {nav[lang].map(([label, href]) => (
-              <Link key={href} href={`/${lang}${href}`} className="nav-link link-quiet" aria-current={isCurrent(href) ? "page" : undefined}>
-                {label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-7">
-            {phone && (
-              <a href={tel(phone)} className="nav-link link-quiet hidden tabular-nums md:inline">
-                {phone}
-              </a>
-            )}
-            <div className="max-xl:hidden">{langSwitch}</div>
-            {!pathname.endsWith("/contact") && (
-              <Link href={`/${lang}/contact`} className="btn-primary btn-sm max-sm:hidden" onClick={() => setOpen(false)}>
-                {c.cta}
-              </Link>
-            )}
-            <button type="button" className="burger xl:hidden" aria-label={open ? c.close : c.menu} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((v) => !v)}>
-              <i />
-              <i />
-            </button>
-          </div>
+          <Link href={`/${lang}/contact`} className="btn hdr-cta" onClick={shut}>{c.cta}</Link>
+          <button type="button" className="hdr-burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((v) => !v)}>{open ? c.close : c.menu}</button>
         </div>
       </div>
-
-      <div id="site-menu" className="menu xl:hidden" inert={!open}>
-        <nav className="wrap flex flex-1 flex-col justify-center py-10">
-          {nav[lang].map(([label, href], i) => (
-            <Link
-              key={href}
-              href={`/${lang}${href}`}
-              onClick={() => setOpen(false)}
-              className="menu-link"
-              aria-current={isCurrent(href) ? "page" : undefined}
-              style={{ ["--i" as string]: i }}
-            >
-              <span>{label}</span>
-            </Link>
-          ))}
+      <div id="menu" className="menu" inert={!open}>
+        <nav className="wrap">
+          {links}
+          <Link href={`/${lang}/contact`} className="btn" onClick={shut}>{c.cta}</Link>
         </nav>
-        <div className="wrap menu-foot">
-          <span className="hairline" />
-          <div className="flex items-center justify-between gap-6 py-6">
-            {phone ? (
-              <a href={tel(phone)} className="link tabular-nums">
-                {phone}
-              </a>
-            ) : (
-              <span className="label">{c.role}</span>
-            )}
-            {langSwitch}
-          </div>
-        </div>
       </div>
     </header>
   );
